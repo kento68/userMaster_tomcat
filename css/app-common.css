@@ -1,0 +1,886 @@
+/*
+ * 一覧画面共通スタイル。
+ * 日報一覧、構成部品マスタ一覧、名前マスタ一覧のテーブル/ボタン配置で共通利用する。
+ */
+/* ==================================================
+   0. 全体リセット
+================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==================================================
+   18. ユーザーForm・作業日報Form共通
+   目的：一覧画面とForm画面で入力欄、必須表示、ボタンの見た目をそろえる
+   注意：JSP側のid/name/actionは既存仕様を維持し、CSSだけで表示を調整する
+================================================== */
+.form-row {
+    margin-bottom: 8px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label,
+.form-group p {
+    margin-bottom: 6px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/*
+ * 必須入力エラー表示
+ * JavaScript側でbodyへ has-input-error を付けた後、HTML5の:invalid判定に合わせて赤枠にする。
+ * 入力内容は消さず、未入力箇所だけを現場作業者へ分かりやすく示す。
+ */
+.has-input-error .form-control:required:invalid {
+    border-color: #dc3545;
+    background-color: #fff5f5;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.18);
+}
+
+.has-input-error .form-control:required:invalid:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.has-input-error .form-control:required:invalid::placeholder {
+    color: #b02a37;
+}
+
+.has-input-error .form-group:has(.form-control:required:invalid) label {
+    color: #dc3545;
+}
+
+.has-input-error input[type="radio"]:required:invalid + label {
+    color: #dc3545;
+}
+
+/*
+ * 入力チェックで個別に検出した項目を赤枠・赤字で表示する。
+ * 任意不良項目4～9の組み合わせチェックなど、:invalidだけでは判断できない業務ルール用。
+ */
+.form-control.input-error {
+    border-color: #dc3545 !important;
+    background-color: #fff5f5 !important;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.18) !important;
+}
+
+.input-error-label {
+    color: #dc3545 !important;
+    font-weight: bold !important;
+}
+
+.input-error-message {
+    display: block;
+    margin-top: 6px;
+    color: #dc3545;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/*
+ * 必須マーク表示
+ * 翻訳ボタンで .required-label_vn を切り替え、日本語/ベトナム語の必須表示をCSS側で統一する。
+ */
+.required-label::after {
+    content: "【必須】";
+    color: red;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+.required-label_vn::after {
+    content: "【Cần thiết】";
+    color: red;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+label.required-label,
+label.required-label_vn {
+    display: inline-grid;
+    grid-template-columns: minmax(120px, max-content) auto;
+    align-items: center;
+    column-gap: 8px;
+}
+
+label.required-label::after,
+label.required-label_vn::after {
+    justify-self: start;
+    white-space: nowrap;
+}
+
+.button {
+    margin: 0;
+    padding: 5px 10px 0 10px;
+}
+
+/*
+ * Form画面の登録・更新ボタン領域
+ * UserFormと作業日報入力でボタン高さと余白を合わせ、タブレットでも押しやすい配置にする。
+ */
+.button-area {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0 30px 0;
+}
+
+.button-area .btn {
+    height: 38px !important;
+    min-width: 110px !important;
+    margin: 0 !important;
+    padding: 7px 14px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 5px;
+    line-height: 1 !important;
+    font-size: 15px !important;
+    font-weight: bold !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+}
+
+/* ==================================================
+   19. ユーザーマスターForm
+   目的：ユーザーマスター入力画面の緑枠、説明欄、ボタン配置を共通CSSへ集約する
+================================================== */
+fieldset.form-frame {
+    width: 100%;
+    border: 3px solid #37a29B !important;
+    border-radius: 14px;
+    padding: 28px 24px 20px 24px;
+    margin: 30px 0;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+fieldset.form-frame legend {
+    display: inline-block;
+    width: auto !important;
+    padding: 8px 22px;
+    margin-left: 10px;
+    margin-bottom: 15px;
+    color: #ffffff;
+    background-color: #37a29B;
+    border: 2px solid #37a29B;
+    border-radius: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.frame-note {
+    margin-bottom: 20px;
+    padding: 10px 14px;
+    color: #333333;
+    background-color: #eef7f6;
+    border-left: 6px solid #37a29B;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+/* ==================================================
+   20. 作業日報入力Form
+   目的：SingleData / MultiData の入力範囲と翻訳ボタンを一覧系デザインにそろえる
+================================================== */
+header .custom-btn {
+    display: inline-block;
+    height: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 5px 10px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    text-decoration: none;
+    vertical-align: top;
+}
+
+header .custom-btn:hover,
+header .custom-btn:focus {
+    background: #37a29B !important;
+    border-radius: 5px 10px 0 0 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    text-decoration: none;
+}
+
+/*
+ * 作業日報入力フォーム本体
+ * 画面タイトルは枠外、入力欄だけを緑枠で囲む仕様を維持する。
+ * JSP側の id="Form" はServlet連携やJavaScriptで参照されるため変更しない。
+ */
+#Form {
+    width: 100%;
+    border: 3px solid #37a29B;
+    border-radius: 14px;
+    padding: 24px 24px 26px 24px;
+    margin: 0 0 30px 0;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+#Form footer {
+    border-radius: 0;
+}
+
+.radio-inline {
+    padding: 10px 14px;
+    background-color: #eef7f6;
+    border-left: 6px solid #37a29B;
+    border-radius: 8px;
+}
+
+.radio-inline input[type="radio"] {
+    margin-left: 8px;
+    margin-right: 4px;
+    transform: scale(1.12);
+}
+
+.radio-inline label {
+    margin-right: 18px;
+    font-weight: bold;
+}
+
+#registration {
+    height: 38px !important;
+    min-width: 110px !important;
+    margin: 20px auto 10px auto !important;
+    padding: 7px 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 5px;
+    line-height: 1 !important;
+    font-size: 15px !important;
+    font-weight: bold !important;
+    white-space: nowrap !important;
+}
+
+/* 翻訳ボタンは作業者が判別しやすいよう、青ボタンとして固定する */
+#toggle-language-btn {
+    background-color: #007bff !important;
+    border-color: #007bff !important;
+    color: #ffffff !important;
+}
+
+#toggle-language-btn:hover,
+#toggle-language-btn:focus {
+    background-color: #0069d9 !important;
+    border-color: #0062cc !important;
+    color: #ffffff !important;
+}
+
+@media screen and (max-width: 768px) {
+
+    .list-page-title {
+        font-size: 18px;
+        padding: 8px 12px;
+    }
+
+    #Form {
+        padding: 18px 14px 22px 14px;
+    }
+
+    fieldset.form-frame {
+        padding: 24px 14px 18px 14px;
+    }
+
+    fieldset.form-frame legend {
+        font-size: 17px;
+        padding: 6px 18px;
+    }
+
+    .form-row {
+        display: block;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+
+    .radio-inline label {
+        display: inline-block;
+        margin-bottom: 6px;
+    }
+
+    .button-area {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .button-area .btn {
+        width: 160px !important;
+    }
+
+    #registration {
+        width: 100%;
+    }
+}
+
+
+/* ==================================================
+   1. 画面全体
+   ※ 固定ヘッダー・固定フッター分の余白を確保
+================================================== */
+body {
+    margin-top: 50px;
+    margin-bottom: 60px;
+    background-color: #ffffff;
+    color: #333333;
+    font-size: 15px;
+}
+
+
+/* ==================================================
+   2. ヘッダー・フッター共通
+================================================== */
+header,
+footer {
+    width: 100%;
+    position: fixed;
+    left: 0;
+    box-sizing: border-box;
+    z-index: 999;
+}
+
+
+/* ==================================================
+   3. ヘッダー
+================================================== */
+header {
+    top: 0;
+    background: #000000;
+    border-bottom: 5px solid #37a29B;
+    color: #ffffff;
+}
+
+header ul {
+    display: flex;
+    flex-flow: row;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 5px 10px 0 10px;
+}
+
+header li a {
+    display: inline-block;
+    padding: 5px 10px;
+    color: #ffffff;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+header li a:hover {
+    background: #37a29B;
+    border-radius: 5px 10px 0 0;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+header li.contact {
+    margin-left: auto;
+    padding: 5px 10px;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+
+/* ==================================================
+   4. フッター
+================================================== */
+footer {
+    bottom: 0;
+    background: #000000;
+    border-top: 5px solid #37a29B;
+    color: #ffffff;
+}
+
+footer ul {
+    display: flex;
+    flex-flow: row;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 5px 10px 0 10px;
+}
+
+footer li a {
+    display: inline-block;
+    padding: 5px 10px;
+    color: #ffffff;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+footer li a:hover {
+    background: #37a29B;
+    border-radius: 5px 10px 0 0;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+footer li.contact {
+    margin-left: auto;
+}
+
+
+/* ==================================================
+   5. メインコンテナ
+   ※ 一覧画面は横幅を広めに使用
+================================================== */
+.list-page-container,
+.container-fluid.list-page-container {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 5px 24px 80px 24px;
+}
+
+
+/* ==================================================
+   6. 画面タイトル
+================================================== */
+.list-page-title {
+    margin: 5px 0 16px 0;
+    padding: 9px 15px;
+    color: #ffffff;
+    background-color: #37a29B;
+    border-left: 8px solid #1f6f6a;
+    border-radius: 6px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.list-page-title::before {
+    content: "■";
+    margin-right: 8px;
+}
+
+
+/* ==================================================
+   7. メッセージ表示
+================================================== */
+.alert {
+    margin-top: 12px;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.custom-alert-icon {
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+.custom-alert-text {
+    font-weight: bold;
+}
+
+
+/* ==================================================
+   8. 入力欄共通
+================================================== */
+.form-control {
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.form-control:focus {
+    border-color: #37a29B;
+    box-shadow: 0 0 0 0.2rem rgba(55, 162, 155, 0.25);
+}
+
+input[readonly] {
+    background-color: #f1f1f1;
+    color: #333333;
+}
+
+input:disabled,
+select:disabled {
+    background-color: #e9ecef;
+    color: #777777;
+}
+
+
+/* ==================================================
+   9. 検索エリア
+================================================== */
+.search-area {
+    margin-top: 20px;
+    margin-bottom: 15px;
+    padding: 15px 18px;
+    background-color: #eef7f6;
+    border-left: 6px solid #37a29B;
+    border-radius: 8px;
+}
+
+/* 検索フォーム横並び */
+.search-area form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 検索入力欄 */
+.search-input {
+    width: 520px !important;
+    max-width: 100%;
+    height: 38px;
+    font-size: 15px;
+}
+
+/* 検索ボタン */
+.search-btn {
+    min-width: 110px;
+    height: 38px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+/* ==================================================
+   9-1. ページングエリア
+   目的：dailyMoldingWorkの一覧画面と同じ配置で、表示件数とページ移動を表示する
+   注意：表示件数とページ番号はServlet側で維持し、CSSでは既存一覧デザインへ合わせる
+================================================== */
+.page-size-label {
+    margin: 0 4px 0 8px;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.page-size-select {
+    width: 96px !important;
+    min-width: 96px;
+}
+
+.pagination-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 8px 0;
+}
+
+.pagination-status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 10px;
+    color: #333333;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.pagination-btn {
+    min-width: 48px;
+    font-weight: bold;
+}
+
+/* 検索エリア内に表示件数とページ情報を置くため、長いページ情報で入力欄やボタンが潰れないようにする */
+.search-area .pagination-status {
+    flex: 0 0 auto;
+}
+
+
+/* ==================================================
+   10. 一覧画面：操作ボタンエリア
+   ※ ボタンを横一列で高さを揃える
+================================================== */
+.list-button-area {
+    width: 100%;
+    margin: 20px 0 15px 0 !important;
+    padding: 12px 16px !important;
+
+    background-color: #f8f9fa;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+}
+
+/* ボタン行 */
+.list-button-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+/* 1段目 */
+.main-button-row {
+    margin: 0;
+}
+
+/* 2段目 */
+.selected-button-row {
+    margin: 0;
+    padding: 0;
+    border-top: none;
+}
+
+/* 左寄せ用 */
+.list-button-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* 右側操作用 */
+.list-button-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* ボタン共通 */
+.list-action-btn,
+.list-button-area .btn {
+    height: 38px !important;
+    min-width: 130px !important;
+
+    margin: 0 !important;
+    padding: 7px 14px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    border-radius: 5px;
+    line-height: 1 !important;
+    font-size: 15px !important;
+    font-weight: bold !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+}
+
+/* ボタン内アイコン */
+.list-action-btn i,
+.list-button-area .btn i {
+    margin-right: 5px !important;
+    line-height: 1 !important;
+    font-size: 15px !important;
+}
+
+
+/* ==================================================
+   11. 一覧テーブル共通
+================================================== */
+.list-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.list-table,
+.product-component-list-table {
+    width: 100%;
+    min-width: 1200px;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    font-size: 15px;
+}
+
+/* セル共通 */
+.list-table th,
+.list-table td,
+.product-component-list-table th,
+.product-component-list-table td {
+    border: 1px solid #cccccc;
+    padding: 8px 10px;
+    vertical-align: middle;
+}
+
+/* ヘッダー */
+.list-table thead th,
+.product-component-list-table thead th {
+    text-align: center;
+    vertical-align: middle;
+    background-color: #e6f3f8;
+    color: #000000;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* データ部 */
+.list-table tbody td,
+.product-component-list-table tbody td {
+    background-color: #ffffff;
+}
+
+/* 偶数行 */
+.list-table tbody tr:nth-child(even) td,
+.product-component-list-table tbody tr:nth-child(even) td {
+    background-color: #f8f9fa;
+}
+
+/* 行ホバー */
+.list-table tbody tr:hover td,
+.product-component-list-table tbody tr:hover td {
+    background-color: #eef7f6;
+}
+
+
+/* ==================================================
+   12. チェックボックス列
+================================================== */
+.check-cell,
+.select-cell {
+    width: 60px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.check-cell input[type="checkbox"],
+.select-cell input[type="checkbox"] {
+    transform: scale(1.15);
+}
+
+
+/* ==================================================
+   13. 構成部品リスト用：A～Fセル
+   ※ 構成部品リスト以外で不要なら使用しなくてOK
+================================================== */
+.component-cell {
+    min-width: 160px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.component-partnumber {
+    font-weight: bold;
+    color: #000000;
+}
+
+.component-productname {
+    color: #333333;
+}
+
+.component-quantity {
+    color: #555555;
+    font-size: 14px;
+}
+
+
+/* ==================================================
+   14. 操作列
+================================================== */
+.operation-cell {
+    width: 160px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.operation-cell .btn {
+    margin: 2px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* ==================================================
+   15. データなし表示
+================================================== */
+.no-data-message {
+    margin-top: 20px;
+    padding: 14px 18px;
+    background-color: #eef7f6;
+    border-left: 6px solid #37a29B;
+    border-radius: 8px;
+    color: #333333;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+/* ==================================================
+   16. 汎用ボタン
+================================================== */
+.custom-btn {
+    padding: 8px 28px;
+    font-weight: bold;
+}
+
+.btn-draft {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #000000;
+    font-weight: bold;
+}
+
+.btn-draft:hover {
+    background-color: #e0a800;
+    border-color: #d39e00;
+    color: #000000;
+}
+
+
+/* ==================================================
+   17. スマホ・タブレット調整
+================================================== */
+@media screen and (max-width: 768px) {
+
+    .list-page-container,
+    .container-fluid.list-page-container {
+        padding: 15px 10px 80px 10px;
+    }
+
+    .search-input {
+        width: 100% !important;
+    }
+
+    .search-area form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-btn {
+        width: 100%;
+    }
+
+    .page-size-label,
+    .pagination-status {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .page-size-select {
+        width: 120px !important;
+    }
+
+    .list-button-area {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .list-button-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .list-action-btn,
+    .list-button-area .btn {
+        width: 100%;
+    }
+}
